@@ -1,13 +1,28 @@
-N = int(input())
-result = 0
+INF = 3000001
 
-while N >= 0:
-    if N % 5 == 0:    # 1. 5로 나누어떨어지는지 먼저 확인!
-        result += (N // 5)
-        print(result)
-        break
-    N -= 3            # 2. 안 나눠지면 3kg 하나 추가
-    result += 1
-else:
-    # while문이 break 없이 종료되었다면 (N < 0이 된 경우)
-    print(-1)
+def main():
+    N = int(input())
+    result = 0
+
+    arr = [0 for _ in range(N + 1)]
+
+    result = DP(N, arr)
+    if result<=INF: print(result)
+    else: print(-1)
+
+def DP(n, arr):
+    if n < 0:
+        return INF
+    elif n == 0:
+        return 0
+    elif n < 3:
+        return INF
+    elif arr[n] != 0:
+        return arr[n]
+    else:
+        arr[n] = min(DP(n-5, arr) + 1, DP(n-3, arr) + 1)
+        return arr[n]
+
+
+if __name__ == "__main__":
+    main()
